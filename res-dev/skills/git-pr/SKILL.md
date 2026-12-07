@@ -1,7 +1,6 @@
 ---
 name: git-pr
-description: Create a pull request for the current branch. Offers to commit and push uncommitted changes first.
-disable-model-invocation: true
+description: Create a pull request for the current branch. Offers to commit and push uncommitted changes first. Use when the user has accepted the work and a PR is the next step (after handover for tier S, after the user's manual test for M/L). Never merges.
 argument-hint: []
 ---
 
