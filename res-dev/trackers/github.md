@@ -31,13 +31,17 @@ heredoc — a `--body-file` under `$TMPDIR` written in a sandboxed run is invisi
 - **Check off** — rewrite the body with `- [ ]` → `- [x]` for the met criteria.
 - **Set status** — an issue only knows open and closed. With a project in the config, set the
   project's Status field:
-  1. `gh project item-list <project> --owner <owner> --format json` → the item id of the issue.
+  1. `gh project item-list <project> --owner <owner> --limit 1000 --format json` → the item id of
+     the issue (the default limit is 30 items). Not on the board yet →
+     `gh project item-add <project> --owner <owner> --url <issue url> --format json` returns it.
   2. `gh project field-list <project> --owner <owner> --format json` → id of the `Status` field and
      of its options.
   3. `gh project item-edit --project-id <project node id> --id <item id> --field-id <field id>
      --single-select-option-id <option id>` (project node id: `gh project view <project> --owner
      <owner> --format json -q .id`).
   Nearest option for *in progress*: "In Progress"; for *in review*: "In Review", else skip.
+  The `gh project` commands need the `project` token scope; on a scope error ask the user to run
+  `gh auth refresh -s project` — do not run it yourself.
   Without a project: not supported — skip and say so. Never close an issue.
 - **Comment** — `gh issue comment <n> -R … --body "$(cat <<'EOF' … EOF)"`.
 - **Link** — `Closes #<n>` in the PR body (GitHub links the PR and closes the issue on merge); the
