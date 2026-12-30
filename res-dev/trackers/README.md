@@ -20,7 +20,7 @@ install path — the plugin runs from a versioned cache copy.
 
 Resolve in this order, stop at the first hit:
 
-1. **The ticket reference** — a URL names its tracker; `ABC-123` is Jira; `#12` is GitHub.
+1. **The ticket reference** — a URL names its tracker; `ABC-123` is Jira; `AB#12` is Azure DevOps.
 2. **Project config** — exactly one of `.claude/jira.json`, `.claude/azuredevops.json`,
    `.claude/github.json` exists.
 3. **Git remote** — `dev.azure.com` / `*.visualstudio.com` → Azure DevOps; `github.com` → GitHub
@@ -32,7 +32,8 @@ Resolve in this order, stop at the first hit:
 4. **Ask**, and offer to write the config file so the next run is instant. Write it only after the
    user agrees.
 
-A bare number is ambiguous between GitHub and Azure DevOps: steps 2 and 3 decide.
+A bare number and `#12` are ambiguous — GitHub and Azure DevOps both write ticket ids that way:
+steps 2 and 3 decide.
 
 ## Operations
 
