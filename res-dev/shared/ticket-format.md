@@ -83,8 +83,15 @@ Variants of **Summary** by ticket type; everything below it stays the same:
 
 ## Refine marker
 
-The line `**Refined against:** `<sha>` (<date>)` marks a ticket as refined and pins the code state
-the plan was made for.
+The Metadata line below marks a ticket as refined and pins the code state the plan was made for:
+
+```
+- **Refined against:** `<sha>` (<YYYY-MM-DD>)
+```
+
+Trackers store it in their own markup (HTML in Azure DevOps, converted Markdown in Jira), so
+recognise it by its text, not by its formatting: the words `Refined against:`, then a commit hash
+of 7-40 hex characters, then a date — whatever emphasis, code or tag markup surrounds them.
 
 - No marker → the ticket is unrefined.
 - Marker present → `refine` only checks for deviations, and `implement` runs its drift check:
