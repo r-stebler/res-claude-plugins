@@ -74,6 +74,9 @@ commands…", TF400813) ask the user to run `az devops login` (PAT with Work Ite
   values with backslashes.
 - When reading, apply the mapping in reverse — do not just strip the tags: heading levels, inline
   code and bold carry meaning (sub-sections of the plan, entry points, metadata labels).
+- **Lost on a rewrite:** everything outside that mapping — images (`<img>`), tables, user mentions,
+  links to other work items, colours, font styling, nested or checked lists. Check the stored HTML
+  for such tags before deciding that there are none.
 
 ## Link format
 

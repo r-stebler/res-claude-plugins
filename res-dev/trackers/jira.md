@@ -44,6 +44,10 @@ A bare number gets the project key prepended (`42` → `ABC-42`).
 - No HTML (`<details>` and the like); headings, bullets, bold, italics, inline code and fenced code
   blocks are safe.
 - The description is one field: all sections of the ticket format go into it, in order.
+- **Lost on a rewrite:** images and attachments shown inline, tables, user mentions, panels
+  (info, warning, note), status lozenges, expand blocks, smart links and embedded macros. Read the
+  description in a format that shows them (`responseContentFormat: "html"` where the server offers
+  it) before deciding that there are none.
 
 ## Link format
 

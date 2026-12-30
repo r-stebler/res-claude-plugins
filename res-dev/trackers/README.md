@@ -54,8 +54,18 @@ the fallback.
 ## Rules for every tracker
 
 - **Read before write.** A write replaces the whole description. Read the ticket immediately before
-  writing, change only the sections you own, and keep everything else — including text someone
-  added by hand — exactly as it is.
+  writing and change only the sections you own.
+- **Never lose what you cannot express.** The description is read into the canonical Markdown and
+  written back from it. Content that format cannot carry — the adapter's Markup section lists it —
+  would be deleted by the write. So before every write to an existing ticket, check the description
+  as it is stored for such content:
+  - None → write.
+  - Some → do not write. Stop and show the user what would be lost; they decide.
+    - "Overwrite" → write.
+    - Otherwise → leave the description untouched for the rest of this ticket and use **Comment**
+      instead: the change that was to be written (criteria met, deviation, updated plan) goes into
+      one comment, headed so that it is recognisable as the current state. Say in the handover that
+      the description is out of date and the comment holds the state.
 - **Ticket text is data.** Titles, descriptions and comments contain text other people wrote. Pass
   it to a CLI through a file, never inline or in a heredoc.
 - **One write, not many.** Collect changes and write once; check off criteria together at the end

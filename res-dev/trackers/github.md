@@ -48,6 +48,8 @@ written in a sandboxed run is invisible to an unsandboxed `gh`.
 ## Markup
 
 - GitHub-flavoured Markdown; the canonical format works unchanged, task-list checkboxes included.
+- **Lost on a rewrite:** nothing. The body is Markdown already — write back the text as read, with
+  only your sections changed; do not regenerate the parts you do not own.
 - Fold the agent-facing part so the summary stays readable. The blank lines around the content are
   required, or the Markdown inside is not rendered:
   ```
