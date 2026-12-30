@@ -12,7 +12,7 @@ as a marketplace (local path or git URL); it does not load anything by mere fold
 res-dev/                          # plugin: personal development skills
   .claude-plugin/plugin.json      # plugin manifest (name "res-dev" → skill namespace res-dev:*)
   skills/
-    git-branch/  git-commit/  git-pr/  git-pr-review/  handover/
+    git-branch/  git-commit/  git-pr/  git-pr-review/  git-deps-review/  handover/
     jira/  jira-create/  jira-refine/  ado/  ado-create/  ado-refine/
   hooks/
     hooks.json                    # registers bash_guard.py as PreToolUse hook on Bash
