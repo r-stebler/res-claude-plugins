@@ -24,7 +24,11 @@ Resolve in this order, stop at the first hit:
 2. **Project config** — exactly one of `.claude/jira.json`, `.claude/azuredevops.json`,
    `.claude/github.json` exists.
 3. **Git remote** — `dev.azure.com` / `*.visualstudio.com` → Azure DevOps; `github.com` → GitHub
-   Issues, unless branch names or recent commits carry Jira keys (`[A-Z][A-Z0-9]+-\d+`) → Jira.
+   Issues.
+   A GitHub repository may still track its work in Jira. Take that as a hint only when the same
+   key prefix recurs at a ticket position — branch `feature/ABC-123-…`, start of a commit subject —
+   and confirm with the user before choosing Jira. A match elsewhere (`CVE-2024-1234`, `UTF-8`,
+   `SHA-256`) is not a ticket key.
 4. **Ask**, and offer to write the config file so the next run is instant. Write it only after the
    user agrees.
 
