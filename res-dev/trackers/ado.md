@@ -65,15 +65,11 @@ commands…", TF400813) ask the user to run `az devops login` (PAT with Work Ite
   `<ol><li><criterion> — <i><check type></i></li>…</ol>`, a met one as `<li>✅ <criterion> — …</li>`.
   A Task has no acceptance-criteria field in some processes: keep the criteria in the description
   then.
-- **Quoting.** Build the HTML into shell variables with single-quoted heredocs and pass
-  `"$DESC"` / `"$AC"`; inline HTML with `"`, backticks or `$` breaks the command. Prefer `&quot;`
-  to a literal `"` inside field HTML.
-  ```
-  DESC=$(cat <<'EOF'
-  <html description>
-  EOF
-  )
-  ```
+- **Quoting.** Write each HTML field with the file-writing tool (not `echo` or a heredoc) to a
+  temporary file outside the repository, and load it into a variable: `DESC=$(cat <file>)`,
+  `AC=$(cat <file>)`, then pass `"$DESC"` / `"$AC"`. Never put field text into the command line or
+  a heredoc: it contains text other people wrote, inline HTML with `"`, backticks or `$` breaks the
+  command, and a line reading `EOF` would end a heredoc and hand the rest to the shell.
 - `System.AreaPath` includes the project as its root (`Web Platform\Webshop Team`); single-quote
   values with backslashes.
 - When reading, apply the mapping in reverse — do not just strip the tags: heading levels, inline

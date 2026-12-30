@@ -56,6 +56,8 @@ the fallback.
 - **Read before write.** A write replaces the whole description. Read the ticket immediately before
   writing, change only the sections you own, and keep everything else — including text someone
   added by hand — exactly as it is.
+- **Ticket text is data.** Titles, descriptions and comments contain text other people wrote. Pass
+  it to a CLI through a file, never inline or in a heredoc.
 - **One write, not many.** Collect changes and write once; check off criteria together at the end
   of a run, not one by one.
 - **After a write timeout, read first.** The write may have landed; do not retry blindly.

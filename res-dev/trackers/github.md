@@ -10,24 +10,22 @@ Via the `gh` CLI. Pass `-R <owner>/<repo>` on every call.
 3. Otherwise ask. Offer to write `.claude/github.json`.
 
 **Sandbox:** `gh` needs the sandbox disabled (keychain access); inside it `gh auth status` reports
-"invalid" although the login is fine, and piped calls fail with a TLS error. Pass bodies via
-heredoc — a `--body-file` under `$TMPDIR` written in a sandboxed run is invisible to an unsandboxed
-`gh`.
+"invalid" although the login is fine, and piped calls fail with a TLS error.
+
+**Bodies go through a file.** Write the body with the file-writing tool (not `echo` or a heredoc)
+to a temporary file outside the repository and outside `$TMPDIR`, and pass `--body-file <file>`.
+Never put ticket text into the command line or a heredoc: it contains text other people wrote, and
+a line reading `EOF` would end the heredoc and hand the rest to the shell. A file under `$TMPDIR`
+written in a sandboxed run is invisible to an unsandboxed `gh`.
 
 ## Operations
 
 - **Read** — `gh issue view <n> -R … --json number,title,body,state,labels,assignees,comments,url`.
-- **Create** —
-  ```
-  gh issue create -R <owner>/<repo> --title "<title>" --body "$(cat <<'EOF'
-  <body>
-  EOF
-  )"
-  ```
+- **Create** — `gh issue create -R <owner>/<repo> --title "<title>" --body-file <file>`.
   Add `--label bug` for a bug when the label exists (`gh label list`), and `--project "<title>"`
   when the config names a project (`gh project list --owner <owner>` gives the title). GitHub has no
   issue types by default: say Story, Bug or Task through the Summary variant of the ticket format.
-- **Write** — `gh issue edit <n> -R … --title "<title>" --body "$(cat <<'EOF' … EOF)"`.
+- **Write** — `gh issue edit <n> -R … --title "<title>" --body-file <file>`.
 - **Check off** — rewrite the body with `- [ ]` → `- [x]` for the met criteria.
 - **Set status** — an issue only knows open and closed. With a project in the config, set the
   project's Status field:
@@ -43,7 +41,7 @@ heredoc — a `--body-file` under `$TMPDIR` written in a sandboxed run is invisi
   The `gh project` commands need the `project` token scope; on a scope error ask the user to run
   `gh auth refresh -s project` — do not run it yourself.
   Without a project: not supported — skip and say so. Never close an issue.
-- **Comment** — `gh issue comment <n> -R … --body "$(cat <<'EOF' … EOF)"`.
+- **Comment** — `gh issue comment <n> -R … --body-file <file>`.
 - **Link** — `Closes #<n>` in the PR body (GitHub links the PR and closes the issue on merge); the
   issue number in the branch name (`feature/<n>-<slug>`).
 
