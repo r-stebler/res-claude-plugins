@@ -77,19 +77,30 @@ Nicht jede Kategorie trifft auf jeden PR zu. Fokus auf das Wesentliche.
 ### 🟠 Wichtig
 ### 🟡 Verbesserungsvorschläge
 ### 🔵 Nit-Picks
-### ✅ Gut gelöst
+### 👍 Gut gelöst
 ```
+
+Jedes Finding trägt nach der Nummer genau eine Markierung — sie sagt, was der User damit tun muss
+(die Farbe sagt, wie schwer es wiegt):
+
+- **✅ Klar** — es ist klar, was zu tun ist; der User muss es nicht unbedingt reviewen.
+- **❓ Entscheid** — der User muss entscheiden. Nur wenn keine klare Empfehlung möglich ist: mit
+  klarer Empfehlung ist es ✅ (umsetzen) oder ↘️ (nicht umsetzen). Die Frage und die Optionen
+  gehören ins Finding.
+- **↘️ Hinweis** — zur Kenntnis; Umsetzung nicht empfohlen, mit dem Grund.
+
+Beispiel: `3. ✅ src/api/users.py:47 — …`
 
 - **Leere Sektionen weglassen.** Keine Platzhalter, kein "keine gefunden", kein Zwang, jede
   Kategorie zu befüllen.
 - **Empfehlung:** 🔴 oder 🟠 vorhanden → Request Changes, sonst Approve.
 - **Nummerierung:** Findings über alle Farben hinweg global durchnummeriert, damit in der Antwort
   eindeutig darauf verwiesen werden kann.
-- **Finding-Form:** `Datei:Zeile` + ein Satz Befund + ein Satz Warum/Fix. Kein Nacherzählen des
-  Diffs, keine Weichmacher ("könnte eventuell möglicherweise").
+- **Finding-Form:** Nummer + Markierung + `Datei:Zeile` + ein Satz Befund + ein Satz Warum/Fix.
+  Kein Nacherzählen des Diffs, keine Weichmacher ("könnte eventuell möglicherweise").
 - **Ausserhalb des PR-Scope:** nur nennen, wenn es die Ticket-Schwelle des Projekts erfüllt (z. B.
   "When a finding earns a ticket" im Projekt-CLAUDE.md) — mit dem erfüllten Kriterium. Sonst weglassen.
-- **✅ Gut gelöst** nur bei echt Verdientem und nur spezifisch — sonst weglassen.
+- **👍 Gut gelöst** nur bei echt Verdientem und nur spezifisch — sonst weglassen.
 - **Länge** an PR-Grösse: 1-Zeilen-Fix → wenige Zeilen. Komplexer PR ausführlicher, aber priorisiert.
 - **Sprache:** Review-Output auf Deutsch, Code-Bezeichner im Original.
 
@@ -104,6 +115,20 @@ Format: `❌ vorher` / `✅ nachher`, Kommentarsyntax an die Dateisprache angepa
 
 **Nicht so:** "Diese Funktion könnte eventuell möglicherweise etwas performanter sein."
 **So:** "Zeile 47: `getUserById()` in der Schleife → N+1. IDs sammeln, `getUsersByIds(ids)`."
+
+## 5. Umsetzen
+
+Der Review setzt nichts um. Erst wenn der User die Umsetzung verlangt ("deine Entscheide /
+Empfehlungen umsetzen" o. ä.):
+
+1. **Gibt es ❓-Findings: zuerst nachfragen, noch nichts ändern.** Alle ❓ in einer Nachricht,
+   sauber und straff: pro Finding Nummer, die Frage in einem Satz, die Optionen mit ihrer
+   Konsequenz in je einer Zeile. Keine Wiederholung des Befunds. Auf die Antwort warten.
+2. **Dann umsetzen:** alle ✅ und die ❓ so, wie entschieden. Ein unbeantwortetes ❓ bleibt offen
+   und wird im Abschluss genannt.
+3. **↘️ nie umsetzen**, ausser der User nennt die Nummer ausdrücklich.
+
+Nennt der User nur einzelne Nummern, gilt dasselbe für diese Auswahl.
 
 ## Prinzipien
 
