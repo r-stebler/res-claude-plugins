@@ -41,7 +41,7 @@ how it maps to the tracker's fields and markup.
 ## Metadata
 - **Tier:** <S|M|L> — <one-line reason>
 - **Depends on:** <ticket refs | none>
-- **Touched areas:** <paths or modules>
+- **Touched areas:** <repository paths>
 - **Refined against:** `<short sha of the default branch>` (<YYYY-MM-DD>)
 ```
 
@@ -80,6 +80,8 @@ Variants of **Summary** by ticket type; everything below it stays the same:
   Project or user instructions that define the tiers differently take precedence.
 - **Depends on** lists tickets that must be merged first. **Touched areas** lets `implement` see
   that two tickets overlap; overlapping tickets are treated as dependent.
+- **Touched areas** are repository paths (directories or files) that git accepts as a pathspec, not
+  module or feature names — the drift check passes them to `git log`.
 
 ## Refine marker
 
@@ -95,7 +97,10 @@ of 7-40 hex characters, then a date — whatever emphasis, code or tag markup su
 
 - No marker → the ticket is unrefined.
 - Marker present → `refine` only checks for deviations, and `implement` runs its drift check:
-  `git log --oneline <sha>..<default branch> -- <touched areas and entry points>`.
+  `git fetch origin`, then
+  `git log --oneline <sha>..origin/<default branch> -- <touched areas and entry-point files>`.
+  Compare against the remote branch, never the local one — it may be days behind. No output → no
+  drift. A `<sha>` git cannot resolve counts as drift.
 - `refine` rewrites the marker whenever it changes the plan.
 
 ## Example
