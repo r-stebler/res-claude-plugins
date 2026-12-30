@@ -14,6 +14,12 @@ res-dev/                          # plugin: personal development skills
   skills/
     git-branch/  git-commit/  git-pr/  git-pr-review/  git-deps-review/  handover/
     jira/  jira-create/  jira-refine/  ado/  ado-create/  ado-refine/
+  shared/                         # reference files read by several skills via ${CLAUDE_PLUGIN_ROOT}
+    ticket-format.md              # sections of a refined ticket, refine marker, example
+    stop-list.md                  # what the agent never decides alone
+  trackers/                       # one adapter per tracker, same operations in each
+    README.md                     # operation contract, tracker detection
+    jira.md  ado.md  github.md
   hooks/
     hooks.json                    # registers bash_guard.py as PreToolUse hook on Bash
     bash_guard.py                 # blocks commits on master/main, `git add -A/.`, AI attribution

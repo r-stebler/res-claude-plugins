@@ -1,0 +1,62 @@
+# Tracker adapters
+
+`refine`, `implement` and `review` are tracker-independent. Everything that differs per tracker is
+in one adapter file here: `jira.md`, `ado.md`, `github.md`.
+
+## How a skill uses them
+
+A skill references plugin-level files through `${CLAUDE_PLUGIN_ROOT}`, which Claude Code substitutes
+in the body of a plugin skill:
+
+```
+Read `${CLAUDE_PLUGIN_ROOT}/shared/ticket-format.md` and the adapter
+`${CLAUDE_PLUGIN_ROOT}/trackers/<tracker>.md`.
+```
+
+Do not use a path relative to the skill directory (`../../trackers`) and do not hardcode the
+install path — the plugin runs from a versioned cache copy.
+
+## Which tracker
+
+Resolve in this order, stop at the first hit:
+
+1. **The ticket reference** — a URL names its tracker; `ABC-123` is Jira; `#12` is GitHub.
+2. **Project config** — exactly one of `.claude/jira.json`, `.claude/azuredevops.json`,
+   `.claude/github.json` exists.
+3. **Git remote** — `dev.azure.com` / `*.visualstudio.com` → Azure DevOps; `github.com` → GitHub
+   Issues, unless branch names or recent commits carry Jira keys (`[A-Z][A-Z0-9]+-\d+`) → Jira.
+4. **Ask**, and offer to write the config file so the next run is instant. Write it only after the
+   user agrees.
+
+A bare number is ambiguous between GitHub and Azure DevOps: steps 2 and 3 decide.
+
+## Operations
+
+Every adapter describes the same operations. One it cannot offer is listed as "not supported" with
+the fallback.
+
+| Operation | Meaning |
+|---|---|
+| **Resolve context** | Find project, site or repository; never hardcode them. |
+| **Read** | Title, type, status, full description, acceptance criteria, comments. |
+| **Create** | New ticket in the canonical format, with type and title. |
+| **Write** | Replace title and description of an existing ticket. |
+| **Check off** | Mark acceptance criteria as met. |
+| **Set status** | Move to *in progress* or *in review*. |
+| **Comment** | Add a note: deviation, open question, handover. |
+| **Link** | Connect branch and pull request to the ticket. |
+
+## Rules for every tracker
+
+- **Read before write.** A write replaces the whole description. Read the ticket immediately before
+  writing, change only the sections you own, and keep everything else — including text someone
+  added by hand — exactly as it is.
+- **One write, not many.** Collect changes and write once; check off criteria together at the end
+  of a run, not one by one.
+- **After a write timeout, read first.** The write may have landed; do not retry blindly.
+- **Status:** only *in progress* and *in review*. Map them to the nearest state the project has; if
+  none fits, skip and say so. Never set a ticket to done — that follows the merge and is the
+  user's.
+- **Title:** concise, imperative, under 80 characters, no ticket prefix.
+- **Language:** ticket content in English; talk to the user in their language.
+- **Link in every confirmation:** after create or write, give the ticket's URL.
