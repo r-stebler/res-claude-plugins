@@ -57,8 +57,9 @@ commands…", TF400813) ask the user to run `az devops login` (PAT with Work Ite
 
 ## Markup
 
-- Fields are **HTML**, not Markdown. Convert the canonical format: `## Heading` → `<h3>`, bullets →
-  `<ul><li>`, bold → `<b>`, inline code → `<code>`, code block → `<pre>`.
+- Fields are **HTML**, not Markdown. The mapping, used in both directions:
+  `## Heading` ↔ `<h2>` · `### Heading` ↔ `<h3>` · bullets ↔ `<ul><li>` · bold ↔ `<b>` ·
+  italics ↔ `<i>` · inline code ↔ `<code>` · code block ↔ `<pre>`.
 - **Two fields.** `System.Description` holds every section except the acceptance criteria;
   `Microsoft.VSTS.Common.AcceptanceCriteria` holds them as an ordered list:
   `<ol><li><criterion> — <i><check type></i></li>…</ol>`, a met one as `<li>✅ <criterion> — …</li>`.
@@ -75,7 +76,8 @@ commands…", TF400813) ask the user to run `az devops login` (PAT with Work Ite
   ```
 - `System.AreaPath` includes the project as its root (`Web Platform\Webshop Team`); single-quote
   values with backslashes.
-- When reading, strip the tags to get back to the canonical sections.
+- When reading, apply the mapping in reverse — do not just strip the tags: heading levels, inline
+  code and bold carry meaning (sub-sections of the plan, entry points, metadata labels).
 
 ## Link format
 
